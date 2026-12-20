@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "מתזמן אתרים ותזכורות",
+  "version": "1.0.0",
+  "description": "פותח אתרים בזמן שקבעת, מקפיץ תזכורות, ופועל ברגע שחוזר חיבור לאינטרנט. הכל מקומי, בלי שרת.",
+  "permissions": ["alarms", "notifications", "storage", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "מתזמן אתרים ותזכורות",
+    "default_popup": "popup.html",
+    "default_icon": { "128": "icons/128.png" }
+  },
+  "icons": { "128": "icons/128.png" }
+}
