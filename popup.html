@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מתזמן אתרים ותזכורות</title>
+<style>
+  body {
+    width: 320px; margin: 0; padding: 16px;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 14px; color: #26333d;
+    background: #f7fbfa;
+  }
+  h1 { font-size: 16px; margin: 0 0 10px; }
+  .task { border: 1px solid #e2ecea; border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; background: #fff; }
+  .task.off { opacity: .55; }
+  .name { font-weight: 600; }
+  .meta { color: #6b7c88; font-size: 12px; margin-top: 3px; }
+  .empty { color: #6b7c88; font-size: 13px; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button {
+    flex: 1; font: inherit; font-size: 13px; cursor: pointer;
+    padding: 8px 10px; border-radius: 9px;
+    border: 1px solid #dfe9e6; background: #fff; color: #26333d;
+  }
+  button.primary { background: #0f7a6b; border-color: #0f7a6b; color: #fff; flex: 1.4; }
+  button:hover { filter: brightness(.97); }
+  .foot { margin-top: 10px; font-size: 11px; color: #8595a0; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>מתזמן אתרים ותזכורות</h1>
+  <div id="list"></div>
+  <p class="empty" id="empty">אין משימות פעילות.</p>
+  <div class="row">
+    <button class="primary" id="settings">הגדרות</button>
+    <button id="runAll">בדיקת הכל</button>
+  </div>
+  <div class="foot">פועל רק כשכרום פתוח</div>
+  <script src="popup.js"></script>
+</body>
+</html>
