@@ -7,6 +7,8 @@ const TICK_MINUTES = 1;
 
 const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6]; // 0 = ראשון
 
+const ICON_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACAEAIAAAAczCrfAAADaklEQVR42u3dPW7UQACG4Q2iRIqSdBGCO3AHWmpuEKREaegSpaKmoSI3SJ2WO3AHEKIDCYkDUIwLR1kT72Ymjv09TxXlZ2VL89pj76yzs7t3dn58soJIT6beAJiSAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAoj2degOW6dXb5z9fPvt69ePw29/ydfn+l8ujd+/3x7zC66PLzx9/l6/L60y9T8skgIZ+/fnw5tOL1eU2f3srlf2ShBjq2tndOzs/Ppl6M+atHOPHH91rOdi9uD79PvXez5szwJa2m9jU1Z1hVquVGLblInhj/eP9VEP/thJDP0vGEMAGpprqjFe2TQbjCWCUxz/0+2QwngDuMK+h3yeDMQQwaL5Dv2/u29+aACI4DwwRwKAlHTtNh4YIYI3+/fUlWVLStXgj7IbuGLnV4oXxhhY1PMxVR/88YGGFADqtpwc3Bv3V6nDd75SfHuxeXJ92g7LducjQL6wFuqHFgLv/IoXHuVXL4BqgoVqDrMVgdUFcCKBTd0C0GLKO2S0IoJN2hyRtf4cIoLL+J7nm+PppBFCZuyvzIoCZEVhdAqjM3ZV5EcDMCKwuAXRDqtbFZeu7K7Vev+yvnAQQPatO3vdCAE20WLyw1DWq0xJAp8WxsNaQbTH0HfsLAXTqXgn0bffAkvL7jvqtWQ7duf0cz7p6F6/7t5/7ueYxW80+k2BNUZ8AbuhNDB7yTk7D4c7/mQKtsdT1Nkvdr/sQwBrlPLCk4eLJ0kMEMGhJw2VJ+1KXAO4w9/PA3Le/NQHcYb7TIdOeMQQwyrwyMPTHE8AGeo8teaT30Q39TXkfYEv9s8G0n68d88QhhjgD3Mu0U6NyLnK8vw8Pxqqs3f8OM71pQQDN+T/Bj5kAiOYagGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAIJoAiCaAIg2j/NCb2TPQOy0QAAAABJRU5ErkJggg==';
+
 async function getTasks() {
   const data = await chrome.storage.local.get({ tasks: [] });
   return Array.isArray(data.tasks) ? data.tasks : [];
@@ -23,11 +25,11 @@ function uid() {
 /* ---------- חישוב הזמן הבא ---------- */
 
 function nextOccurrence(task, fromMs) {
-  if (!task || !task.time || !/^\d{1,2}:\d{2}$/.test(task.time)) return null;
+  if (!task || !task.time || task.time.indexOf(':') === -1) return null;
   const parts = task.time.split(':');
   const h = Number(parts[0]);
   const m = Number(parts[1]);
-  if (h > 23 || m > 59) return null;
+  if (!(h >= 0 && h <= 23) || !(m >= 0 && m <= 59)) return null;
   const days = Array.isArray(task.days) && task.days.length ? task.days : WEEKDAYS;
   for (let i = 0; i <= 8; i++) {
     const d = new Date(fromMs);
@@ -99,7 +101,7 @@ async function runTask(task, reason) {
     try {
       await chrome.notifications.create('n:' + task.id + ':' + Date.now(), {
         type: 'basic',
-        iconUrl: 'icons/128.png',
+        iconUrl: ICON_URL,
         title: label,
         message: body,
         priority: 2,
