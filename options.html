@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מתזמן אתרים ותזכורות — הגדרות</title>
+<style>
+  :root {
+    --bg: #f5f9f8;
+    --card: #ffffff;
+    --line: #dfe9e6;
+    --text: #26333d;
+    --muted: #6b7c88;
+    --accent: #0f7a6b;
+    --accent-2: #14a08c;
+    --danger: #b03a3a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 20px 60px;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: linear-gradient(180deg, #eef6f4 0%, var(--bg) 220px);
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(20, 60, 55, .04);
+  }
+  h2 { font-size: 16px; margin: 0 0 14px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  input[type="text"], input[type="time"], input[type="number"], textarea, select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #fbfdfc;
+  }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #b9e3db; border-color: var(--accent-2); }
+  textarea { min-height: 84px; resize: vertical; font-family: inherit; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .row.one { grid-template-columns: 1fr; }
+  .days { display: flex; flex-wrap: wrap; gap: 8px; }
+  .days label {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f2f8f6; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 11px; font-size: 13px; color: var(--text); cursor: pointer; margin: 0;
+  }
+  .days input { accent-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  button {
+    font: inherit; font-size: 14px; cursor: pointer;
+    border-radius: 10px; padding: 9px 16px; border: 1px solid var(--line);
+    background: #f6faf9; color: var(--text);
+  }
+  button:hover { background: #eef6f4; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #0c6659; }
+  button.ghost { background: transparent; }
+  button.small { padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+  button.danger { color: var(--danger); border-color: #edd6d6; background: #fdf6f6; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .item {
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    background: #fcfffe;
+  }
+  .item.off { opacity: .58; }
+  .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .item-title { font-weight: 600; font-size: 15px; }
+  .item-meta { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
+  .item-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px;
+    background: #e9f5f2; color: #0c6659; margin-inline-start: 6px;
+  }
+  .pill.off { background: #f1f3f4; color: #7a878f; }
+  .empty { color: var(--muted); font-size: 14px; }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; inset-inline-start: 50%; transform: translateX(50%);
+    bottom: 22px; background: #26333d; color: #fff; padding: 10px 18px;
+    border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>מתזמן אתרים ותזכורות</h1>
+  <p class="sub">כל ההגדרות נשמרות במחשב שלך בלבד. אין שרת ואין חשבון.</p>
+
+  <div class="card">
+    <h2 id="formTitle">משימה חדשה</h2>
+    <input type="hidden" id="taskId">
+
+    <div class="row">
+      <div>
+        <label for="name">שם המשימה</label>
+        <input type="text" id="name" placeholder="למשל: פתיחת אתרי הבוקר">
+      </div>
+      <div>
+        <label for="trigger">מתי להפעיל</label>
+        <select id="trigger">
+          <option value="time">בשעה מדויקת, בימים שנבחרו</option>
+          <option value="interval">כל כמה דקות, כל עוד כרום פתוח</option>
+          <option value="online">ברגע שחוזר חיבור לאינטרנט</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" id="timeRow">
+      <div>
+        <label for="time">שעה</label>
+        <input type="time" id="time" value="08:00">
+      </div>
+      <div>
+        <label>ימים</label>
+        <div class="days" id="days"></div>
+      </div>
+    </div>
+
+    <div class="row" id="intervalRow">
+      <div>
+        <label for="intervalMinutes">כל כמה דקות</label>
+        <input type="number" id="intervalMinutes" min="1" max="1440" value="30">
+      </div>
+      <div></div>
+    </div>
+
+    <div class="row one">
+      <div>
+        <label for="urls">כתובות לפתיחה — אחת בכל שורה</label>
+        <textarea id="urls" placeholder="https://www.example.com&#10;mail.google.com"></textarea>
+        <p class="hint">אפשר להשאיר ריק אם רק צריך תזכורת.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="reminder">טקסט התזכורת</label>
+        <input type="text" id="reminder" placeholder="למשל: לפתוח את הדוחות היומיים">
+      </div>
+      <div>
+        <label>אפשרויות</label>
+        <div class="days">
+          <label><input type="checkbox" id="enabled" checked> המשימה פעילה</label>
+          <label><input type="checkbox" id="notify" checked> להקפיץ התראה</label>
+          <label><input type="checkbox" id="pinTab"> להצמיד את הלשוניות</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="saveBtn">שמור משימה</button>
+      <button class="ghost hidden" id="cancelBtn">ביטול עריכה</button>
+      <button class="ghost" id="testBtn" disabled>בדוק עכשיו</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>המשימות שלי</h2>
+    <div class="list" id="list"></div>
+    <p class="empty hidden" id="emptyMsg">עוד אין משימות. הוסף את הראשונה למעלה.</p>
+  </div>
+
+  <div class="card">
+    <h2>גיבוי ושכלול</h2>
+    <p class="hint" style="margin:0 0 12px">שמור קובץ גיבוי לפני שינוי, ואפשר לשחזר אותו בכל מחשב.</p>
+    <div class="actions">
+      <button id="exportBtn">הורדת גיבוי</button>
+      <button id="importBtn">שחזור מגיבוי</button>
+      <input type="file" id="importFile" accept="application/json" class="hidden">
+      <button class="danger" id="clearBtn">מחיקת כל המשימות</button>
+    </div>
+  </div>
+
+  <footer>מתזמן אתרים ותזכורות · גרסה 1.0.0</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="options.js"></script>
+</body>
+</html>
