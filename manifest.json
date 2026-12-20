@@ -10,8 +10,6 @@
   "options_page": "options.html",
   "action": {
     "default_title": "מתזמן אתרים ותזכורות",
-    "default_popup": "popup.html",
-    "default_icon": { "128": "icons/128.png" }
-  },
-  "icons": { "128": "icons/128.png" }
+    "default_popup": "popup.html"
+  }
 }
